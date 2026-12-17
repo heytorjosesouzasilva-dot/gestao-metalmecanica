@@ -1,0 +1,115 @@
+/* ==========================================================================
+   ESTILO DO SISTEMA - Gestão Metalmecânica
+   ========================================================================== */
+:root {
+  --sidebar-w: 250px;
+  --sidebar-bg: #1e293b;
+  --sidebar-bg-2: #0f172a;
+  --sidebar-txt: #cbd5e1;
+  --brand: #f97316;
+  --page-bg: #f1f5f9;
+}
+body { background: var(--page-bg); font-size: .925rem; }
+.app-wrapper { display: flex; min-height: 100vh; }
+.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.app-content { padding: 1.5rem; flex: 1; }
+.app-footer { padding: .75rem 1.5rem; color: #94a3b8; font-size: .8rem; }
+
+/* Barra superior */
+.app-topbar {
+  position: sticky; top: 0; z-index: 1020;
+  display: flex; align-items: center;
+  background: #fff; padding: .6rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Menu lateral */
+.app-sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--sidebar-bg), var(--sidebar-bg-2));
+  color: var(--sidebar-txt);
+}
+@media (min-width: 992px) {
+  .app-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; }
+}
+@media (max-width: 991.98px) {
+  .app-sidebar.offcanvas-lg { --bs-offcanvas-width: var(--sidebar-w); background: var(--sidebar-bg); }
+}
+.sidebar-brand {
+  display: flex; align-items: center; gap: .6rem;
+  padding: 1.1rem 1.25rem; color: #fff; font-weight: 700; font-size: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand .bi { color: var(--brand); font-size: 1.4rem; }
+.sidebar-nav { padding: .5rem .6rem 1.5rem; width: 100%; }
+.sidebar-title {
+  text-transform: uppercase; font-size: .68rem; letter-spacing: .08em;
+  color: #64748b; padding: 1rem .75rem .35rem;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: .7rem;
+  color: var(--sidebar-txt); text-decoration: none;
+  padding: .55rem .75rem; border-radius: .5rem; margin-bottom: 2px;
+}
+.sidebar-link .bi { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+.sidebar-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.sidebar-link.active { background: var(--brand); color: #fff; }
+
+/* Cartões e indicadores */
+.card { border: 0; box-shadow: 0 1px 3px rgba(15,23,42,.08); border-radius: .75rem; }
+.card-header { background: #fff; border-bottom: 1px solid #eef2f7; font-weight: 600; border-radius: .75rem .75rem 0 0 !important; }
+.kpi { display: flex; align-items: center; gap: 1rem; }
+.kpi-icon {
+  width: 48px; height: 48px; border-radius: .75rem; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.kpi-valor { font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+.kpi-rotulo { color: #64748b; font-size: .8rem; }
+.bg-soft-primary { background: #dbeafe; color: #1d4ed8; }
+.bg-soft-success { background: #dcfce7; color: #15803d; }
+.bg-soft-warning { background: #fef3c7; color: #b45309; }
+.bg-soft-danger  { background: #fee2e2; color: #b91c1c; }
+.bg-soft-info    { background: #e0f2fe; color: #0369a1; }
+.bg-soft-orange  { background: #ffedd5; color: #c2410c; }
+
+/* Fluxo de etapas da produção */
+.etapa-fluxo { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; }
+.etapa-box { flex: 1 1 150px; background: #fff; border-radius: .75rem; padding: 1rem; text-align: center; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+.etapa-box .num { font-size: 1.6rem; font-weight: 700; color: var(--brand); }
+.etapa-seta { display: flex; align-items: center; color: #94a3b8; font-size: 1.4rem; }
+@media (max-width: 767.98px) { .etapa-seta { display: none; } }
+
+.table > :not(caption) > * > * { vertical-align: middle; }
+.table thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: #64748b; background: #f8fafc; white-space: nowrap; }
+.form-label { font-weight: 500; font-size: .85rem; }
+.required::after { content: " *"; color: #dc2626; }
+.chart-box { position: relative; height: 280px; }
+
+/* Tela de login */
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #f97316 160%); padding: 1rem; }
+.login-card { width: 100%; max-width: 400px; }
+.login-logo { width: 64px; height: 64px; border-radius: 1rem; background: var(--brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; }
+
+/* Impressão / PDF */
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .app-content { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+  .no-print, .btn, form.filtros { display: none !important; }
+  a { text-decoration: none; color: #000; }
+}
+
+/* Textos longos nos indicadores não podem estourar o cartão em telas pequenas */
+.kpi > div { min-width: 0; }
+.kpi-rotulo { overflow-wrap: anywhere; }
+@media (max-width: 575.98px) {
+  .app-content { padding: 1rem; }
+  .kpi-valor { font-size: 1.25rem; }
+}
