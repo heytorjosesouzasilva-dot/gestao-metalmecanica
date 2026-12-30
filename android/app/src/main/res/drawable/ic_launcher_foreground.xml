@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Engrenagem simples -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="30" android:translateY="30">
+        <path android:fillColor="#F47230"
+            android:pathData="M22,0h4l1.2,6.1a18,18 0,0 1,4.6 1.9l5.2,-3.5 2.8,2.8 -3.5,5.2a18,18 0,0 1,1.9 4.6L44.3,18.3v4l-6.1,1.2a18,18 0,0 1,-1.9 4.6l3.5,5.2 -2.8,2.8 -5.2,-3.5a18,18 0,0 1,-4.6 1.9L26,40.6h-4l-1.2,-6.1a18,18 0,0 1,-4.6 -1.9l-5.2,3.5 -2.8,-2.8 3.5,-5.2a18,18 0,0 1,-1.9 -4.6L3.7,22.3v-4l6.1,-1.2a18,18 0,0 1,1.9 -4.6L8.2,7.3 11,4.5l5.2,3.5a18,18 0,0 1,4.6 -1.9z" />
+        <path android:fillColor="#1F2A37"
+            android:pathData="M24,13.3a7,7 0,1 0,0.01 0z" />
+    </group>
+</vector>

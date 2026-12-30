@@ -99,6 +99,6 @@ require APP_ROOT . '/layout/header.php';
     </div>
   </div>
   <a class="btn btn-outline-secondary mt-3 no-print" href="<?= e(url('modulos/relatorios/index.php')) ?>"><i class="bi bi-arrow-left"></i> Todos os relatórios</a>
-  <?php if ($formato === 'imprimir'): ?><script>window.addEventListener('load', function () { window.print(); });</script><?php endif; ?>
+  <?php if ($formato === 'imprimir'): ?><script>window.addEventListener('load', function () { if (window.AndroidApp && window.AndroidApp.imprimir) { window.AndroidApp.imprimir(); } else { window.print(); } });</script><?php endif; ?>
 <?php endif; ?>
 <?php require APP_ROOT . '/layout/footer.php'; ?>
