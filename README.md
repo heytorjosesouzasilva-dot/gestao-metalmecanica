@@ -194,3 +194,31 @@ exatamente como estão no seu SQL. Opcional (apenas dados, não estrutura): o ar
 - **PDF** é gerado pela janela de impressão do navegador ("Salvar como PDF"), sem biblioteca extra.
 - **Excel** é exportado em CSV (separador `;`, UTF-8), que o Excel abre diretamente.
 - Testado em PHP 8.3 + MariaDB 10.11 (modo SQL estrito). Não foi testado dentro do USBWebserver em si.
+
+## 10. App Android
+
+O app (pasta `android/`) mostra o sistema em tela cheia no celular. **O sistema continua rodando no PC** (XAMPP) e o celular acessa pelo Wi-Fi.
+
+**APK pronto:** `android/apk/GestaoMetalmecanica.apk`.
+
+### Como usar
+1. No PC: inicie **Apache** e **MySQL** no XAMPP.
+2. Descubra o IP do PC: Prompt de Comando → `ipconfig` → "Endereço IPv4" (ex.: `192.168.0.10`).
+3. Libere o Apache no firewall do Windows. Na primeira vez que o Apache abrir, marque "Redes privadas" e clique em **Permitir**. Se o aviso não aparecer: Painel de Controle → Firewall do Windows Defender → Permitir um aplicativo → marque o "Apache HTTP Server".
+4. Celular no **mesmo Wi-Fi** do PC.
+5. Copie o APK para o celular e abra-o. Se pedir, permita "instalar apps desta fonte".
+6. Abra o app, digite `http://SEU_IP/gestao_metalmecanica/` e toque em **Salvar e abrir**.
+
+### O que o app faz
+- Mantém o login. As permissões continuam sendo checadas no PHP, como no navegador.
+- Faz upload de certificados (metrologia) pela câmera/arquivos do celular.
+- Baixa o Excel dos relatórios e os certificados para a pasta **Downloads**.
+- O botão **PDF / Imprimir** abre a impressão do Android, onde também dá para **Salvar como PDF**.
+- Botão Voltar: volta uma página. Na primeira página, mostra o menu **Recarregar / Alterar endereço do servidor / Sair**.
+- Avisa se o "Android System WebView" do celular estiver desatualizado.
+- Requer Android 7.0 ou mais novo.
+
+### Compilar de novo (opcional)
+Abra a pasta `android/` no Android Studio e use *Build → Build APK(s)*. Pela linha de comando, com o Android SDK instalado: `./gradlew assembleRelease`. O workflow `.github/workflows/android.yml` também gera o APK no GitHub Actions, se o Actions estiver habilitado na conta.
+
+A chave `android/app/debug.keystore` é a chave padrão de depuração do Android, com senha pública "android". Ela existe só para que cada APK novo instale por cima do anterior. Não dá acesso a nada do sistema.

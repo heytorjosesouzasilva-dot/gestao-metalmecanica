@@ -26,8 +26,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
 /** Mostra o sistema web (PHP) em tela cheia dentro do app. */
 public class MainActivity extends Activity {
 
@@ -35,7 +33,6 @@ public class MainActivity extends Activity {
     private static final int REQ_ARQUIVO = 10;
 
     private WebView web;
-    private SwipeRefreshLayout atualizar;
     private ProgressBar progresso;
     private View erro;
     private TextView erroTexto;
@@ -56,7 +53,6 @@ public class MainActivity extends Activity {
 
         setContentView(R.layout.activity_main);
         web = findViewById(R.id.web);
-        atualizar = findViewById(R.id.atualizar);
         progresso = findViewById(R.id.progresso);
         erro = findViewById(R.id.erro);
         erroTexto = findViewById(R.id.erroTexto);
@@ -89,10 +85,6 @@ public class MainActivity extends Activity {
         // Usado pelo botão "PDF / Imprimir" dos relatórios.
         web.addJavascriptInterface(new Ponte(), "AndroidApp");
 
-        atualizar.setColorSchemeResources(R.color.destaque);
-        atualizar.setOnChildScrollUpCallback((pai, filho) -> web.getScrollY() > 0);
-        atualizar.setOnRefreshListener(() -> web.reload());
-
         web.setWebViewClient(new Cliente());
         web.setWebChromeClient(new Chrome());
         web.setDownloadListener((url, userAgent, contentDisposition, mimeType, tamanho) -> {
@@ -100,6 +92,8 @@ public class MainActivity extends Activity {
             String nome = URLUtil.guessFileName(url, contentDisposition, mimeType);
             Baixador.baixar(this, url, userAgent, CookieManager.getInstance().getCookie(url), nome, mimeType);
         });
+
+        avisarWebViewAntigo(s.getUserAgentString());
 
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
@@ -149,10 +143,11 @@ public class MainActivity extends Activity {
         }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.app_name)
-                .setItems(new CharSequence[]{"Sair do app", "Alterar endereço do servidor", "Cancelar"},
+                .setItems(new CharSequence[]{"Recarregar página", "Alterar endereço do servidor", "Sair do app", "Cancelar"},
                         (d, qual) -> {
-                            if (qual == 0) finish();
+                            if (qual == 0) { erro.setVisibility(View.GONE); web.reload(); }
                             else if (qual == 1) abrirConfig();
+                            else if (qual == 2) finish();
                         })
                 .show();
     }
@@ -164,6 +159,28 @@ public class MainActivity extends Activity {
             callbackArquivo.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
             callbackArquivo = null;
         }
+    }
+
+    /**
+     * O sistema usa Bootstrap 5 e Chart.js 4, que precisam de um WebView/Chrome
+     * recente (versão 80 ou mais). Em aparelhos com o componente desatualizado o
+     * menu e os gráficos não funcionam, então o usuário é avisado.
+     */
+    private void avisarWebViewAntigo(String userAgent) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/(\\d+)").matcher(String.valueOf(userAgent));
+        if (!m.find()) return;
+        int versao;
+        try { versao = Integer.parseInt(m.group(1)); } catch (NumberFormatException e) { return; }
+        if (versao >= 80) return;
+        new AlertDialog.Builder(this)
+                .setTitle("Atualize o \"Android System WebView\"")
+                .setMessage("Este celular está com o componente de páginas desatualizado (versão " + versao
+                        + "). Menus e gráficos podem não funcionar.\n\nAbra a Play Store e atualize "
+                        + "\"Android System WebView\" e \"Google Chrome\".")
+                .setPositiveButton("Abrir Play Store", (d, w) -> abrirFora(
+                        Uri.parse("market://details?id=com.google.android.webview")))
+                .setNegativeButton("Agora não", null)
+                .show();
     }
 
     private void abrirConfig() {
@@ -216,14 +233,12 @@ public class MainActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             progresso.setVisibility(View.GONE);
-            atualizar.setRefreshing(false);
             CookieManager.getInstance().flush();
         }
 
         @Override
         public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
             if (!req.isForMainFrame()) return;
-            atualizar.setRefreshing(false);
             progresso.setVisibility(View.GONE);
             erroTexto.setText("Endereço: " + base + "\n\n" + err.getDescription()
                     + "\n\nVerifique: PC ligado, XAMPP com Apache e MySQL iniciados, "

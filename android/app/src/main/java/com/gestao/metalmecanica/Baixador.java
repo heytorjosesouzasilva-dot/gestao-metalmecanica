@@ -12,8 +12,6 @@ import android.provider.MediaStore;
 import android.webkit.MimeTypeMap;
 import android.widget.Toast;
 
-import androidx.core.content.FileProvider;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -93,7 +91,7 @@ final class Baixador {
         try (OutputStream out = new FileOutputStream(arq)) {
             copiar(in, out);
         }
-        return FileProvider.getUriForFile(act, act.getPackageName() + ".arquivos", arq);
+        return ArquivosProvider.uriPara(act, arq);
     }
 
     private static void copiar(InputStream in, OutputStream out) throws java.io.IOException {
@@ -106,6 +104,12 @@ final class Baixador {
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setDataAndType(uri, tipo);
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if (act.getPackageManager().queryIntentActivities(i, 0).isEmpty()) {
+            Toast.makeText(act, nome + " salvo na pasta Downloads. Instale um app que abra este tipo de arquivo "
+                    + "(ex.: Planilhas Google ou Excel).", Toast.LENGTH_LONG).show();
+            return;
+        }
+        Toast.makeText(act, nome + " salvo na pasta Downloads.", Toast.LENGTH_SHORT).show();
         try {
             act.startActivity(Intent.createChooser(i, "Abrir " + nome));
         } catch (ActivityNotFoundException e) {
