@@ -17,6 +17,13 @@ $pageTitle = $pageTitle ?? $appNome;
   <meta name="theme-color" content="#181D26">
   <link rel="icon" href="<?= e(asset('assets/img/icone-its.svg')) ?>" type="image/svg+xml">
   <link rel="icon" href="<?= e(asset('assets/img/favicon.ico')) ?>" sizes="any">
+  <!-- Atalho na tela de início (iPhone/Android): ícone, nome e abertura em tela cheia -->
+  <link rel="manifest" href="<?= e(url('manifest.webmanifest')) ?>">
+  <link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ITS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preload" href="<?= e(url('assets/vendor/fonts/open-sans-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= e(asset('assets/vendor/fonts/open-sans.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset('assets/vendor/bootstrap/css/bootstrap.min.css')) ?>">

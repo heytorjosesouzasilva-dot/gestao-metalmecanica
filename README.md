@@ -242,3 +242,20 @@ A chave `android/app/debug.keystore` é a chave padrão de depuração do Androi
   ```
   Depois reinicie o Apache.
 - Opcional: em `C:\xampp\apache\conf\httpd.conf`, tire o `#` da frente de `LoadModule deflate_module`, `LoadModule expires_module` e `LoadModule headers_module`. Depois reinicie o Apache.
+
+## 12. iPhone (atalho na tela de início)
+
+O APK é só para Android. No iPhone, o sistema vira um "app" pelo Safari:
+
+1. iPhone no **mesmo Wi-Fi** do PC.
+2. Abra o **Safari** em `http://SEU_IP/gestao_metalmecanica/`.
+3. Toque em **Compartilhar** (quadrado com seta para cima) → **Adicionar à Tela de Início** → **Adicionar**.
+
+Aparece o ícone **ITS** na tela do iPhone. Ele abre o sistema em tela cheia, sem a barra do Safari.
+
+Isso também funciona no Android pelo Chrome: menu ⋮ → **Adicionar à tela inicial**.
+
+Detalhes:
+- **PDF / Imprimir** abre no Safari, onde ficam a impressão e o "Salvar em Arquivos".
+- Se o iPhone fechar o atalho da memória, pode pedir login de novo.
+- Arquivos usados: `manifest.webmanifest` e os ícones em `assets/img/` (`apple-touch-icon.png`, `icone-app-192.png`, `icone-app-512.png`).

@@ -3,6 +3,9 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
+# Tipo correto do arquivo do atalho (tela de início do celular)
+AddType application/manifest+json .webmanifest
+
 # ---- Velocidade ----------------------------------------------------------
 # Compacta HTML/CSS/JS antes de enviar (menos dados pelo Wi-Fi).
 <IfModule mod_deflate.c>
