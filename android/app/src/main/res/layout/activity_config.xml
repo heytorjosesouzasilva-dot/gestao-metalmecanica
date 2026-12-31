@@ -8,67 +8,111 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Gestão Metalmecânica"
-            android:textColor="@color/primaria"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Digite o endereço do sistema no computador servidor (mesmo Wi-Fi):"
-            android:textColor="#555555"
-            android:textSize="15sp" />
-
-        <EditText
-            android:id="@+id/endereco"
+        <!-- Topo com a marca -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="http://192.168.0.10/gestao_metalmecanica/"
-            android:imeOptions="actionGo"
-            android:inputType="textUri"
-            android:singleLine="true"
-            android:textSize="16sp" />
+            android:background="@color/primaria"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="40dp"
+            android:paddingBottom="28dp">
 
-        <TextView
-            android:id="@+id/status"
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="ITS"
+                android:src="@drawable/logo_its" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Inovações Tecnológicas Sustentáveis"
+                android:textColor="@color/texto_claro"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="140dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/destaque" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Gestão Metalmecânica"
+                android:textColor="@color/branco"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="14sp" />
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <Button
-            android:id="@+id/btnTestar"
-            style="@android:style/Widget.Material.Button.Borderless.Colored"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Testar conexão" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Endereço do sistema no computador servidor (mesmo Wi-Fi):"
+                android:textColor="#444444"
+                android:textSize="15sp" />
 
-        <Button
-            android:id="@+id/btnSalvar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="@color/destaque"
-            android:text="Salvar e abrir"
-            android:textColor="@color/branco" />
+            <EditText
+                android:id="@+id/endereco"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/campo_texto"
+                android:hint="http://192.168.0.10/gestao_metalmecanica/"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true"
+                android:textColor="@color/primaria"
+                android:textSize="16sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Para descobrir o IP do computador: no Windows, abra o Prompt de Comando e digite ipconfig. Use o número de &quot;Endereço IPv4&quot;."
-            android:textColor="#777777"
-            android:textSize="13sp" />
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnSalvar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/botao_dourado"
+                android:stateListAnimator="@null"
+                android:text="Salvar e abrir"
+                android:textColor="@color/primaria"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnTestar"
+                style="@android:style/Widget.Material.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Testar conexão"
+                android:textColor="@color/primaria" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Para descobrir o IP do computador: no Windows, abra o Prompt de Comando e digite ipconfig. Use o número de &quot;Endereço IPv4&quot;."
+                android:textColor="#777777"
+                android:textSize="13sp" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

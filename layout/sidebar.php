@@ -66,8 +66,10 @@ foreach ($visiveis as $item) {
 ?>
 <aside class="offcanvas-lg offcanvas-start app-sidebar d-print-none" tabindex="-1" id="sidebar">
   <div class="sidebar-brand">
-    <i class="bi bi-gear-fill"></i>
-    <span><?= e($GLOBALS['CONFIG']['app']['nome'] ?? 'Gestão Metalmecânica') ?></span>
+    <img class="sidebar-brand-logo" src="<?= e(asset('assets/img/logo-its.svg')) ?>" alt="ITS">
+    <span class="sidebar-brand-texto">
+      <strong><?= e($GLOBALS['CONFIG']['app']['nome'] ?? 'Gestão Metalmecânica') ?></strong>
+    </span>
     <button type="button" class="btn-close btn-close-white d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Fechar"></button>
   </div>
   <nav class="sidebar-nav">

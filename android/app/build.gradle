@@ -10,8 +10,8 @@ android {
         applicationId 'com.gestao.metalmecanica'
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     signingConfigs {
@@ -42,4 +42,7 @@ android {
     }
 }
 
-// Sem dependências externas: só o SDK do Android.
+dependencies {
+    // "Puxar para atualizar"
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}

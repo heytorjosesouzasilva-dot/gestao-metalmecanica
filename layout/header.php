@@ -14,9 +14,14 @@ $pageTitle = $pageTitle ?? $appNome;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> | <?= e($appNome) ?></title>
-  <link rel="stylesheet" href="<?= e(url('assets/vendor/bootstrap/css/bootstrap.min.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/vendor/bootstrap-icons/bootstrap-icons.min.css')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/app.css')) ?>">
+  <meta name="theme-color" content="#181D26">
+  <link rel="icon" href="<?= e(asset('assets/img/icone-its.svg')) ?>" type="image/svg+xml">
+  <link rel="icon" href="<?= e(asset('assets/img/favicon.ico')) ?>" sizes="any">
+  <link rel="preload" href="<?= e(url('assets/vendor/fonts/open-sans-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<?= e(asset('assets/vendor/fonts/open-sans.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset('assets/vendor/bootstrap/css/bootstrap.min.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset('assets/vendor/bootstrap-icons/bootstrap-icons.min.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset('assets/css/app.css')) ?>">
 </head>
 <body>
 <?php if ($usuarioLayout): ?>

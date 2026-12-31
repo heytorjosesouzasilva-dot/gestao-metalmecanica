@@ -1,39 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/primaria">
 
-    <WebView
-        android:id="@+id/web"
+    <!-- Puxe a página para baixo para atualizar -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/atualizar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
+
+        <WebView
+            android:id="@+id/web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <ProgressBar
         android:id="@+id/progresso"
         style="@android:style/Widget.Material.ProgressBar.Horizontal"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
+        android:layout_height="3dp"
         android:layout_gravity="top"
         android:indeterminate="false"
         android:max="100"
-        android:progressTint="@color/destaque"
+        android:progressBackgroundTint="@color/primaria"
+        android:progressTint="@color/dourado"
         android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/erro"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/fundo"
+        android:background="@color/primaria"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp"
         android:visibility="gone">
 
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="ITS"
+            android:src="@drawable/logo_its" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
             android:text="Sem conexão com o servidor"
-            android:textColor="@color/primaria"
+            android:textColor="@color/dourado"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -43,23 +59,27 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="#555555"
+            android:textColor="@color/texto_claro"
             android:textSize="14sp" />
 
         <Button
             android:id="@+id/btnTentar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/destaque"
+            android:background="@drawable/botao_dourado"
+            android:stateListAnimator="@null"
             android:text="Tentar de novo"
-            android:textColor="@color/branco" />
+            android:textColor="@color/primaria"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnServidor"
-            style="@android:style/Widget.Material.Button.Borderless.Colored"
+            style="@android:style/Widget.Material.Button.Borderless"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Alterar endereço do servidor" />
+            android:layout_marginTop="4dp"
+            android:text="Alterar endereço do servidor"
+            android:textColor="@color/branco" />
     </LinearLayout>
 </FrameLayout>

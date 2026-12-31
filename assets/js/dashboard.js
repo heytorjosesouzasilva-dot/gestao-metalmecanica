@@ -7,7 +7,7 @@
   var el = document.getElementById('dados-dashboard');
   if (!el) return;
   var dados = JSON.parse(el.textContent);
-  var CORES = ['#257de0', '#f47230', '#00b894', '#f2a600'];
+  var CORES = ['#CCA43B', '#181D26', '#3E7CB1', '#8C96A6']; // cores da ITS
   var TEXTO = '#475569';
   var GRADE = '#eef2f7';
 

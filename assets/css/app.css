@@ -1,15 +1,63 @@
 /* ==========================================================================
    ESTILO DO SISTEMA - Gestão Metalmecânica
+   Identidade visual da ITS Inovações Tecnológicas Sustentáveis
+   (azul-escuro #181D26 + dourado #F9D56C / #CCA43B, fonte Open Sans).
    ========================================================================== */
 :root {
+  --its-azul: #181D26;
+  --its-azul-2: #0F1620;
+  --its-azul-3: #262D3A;
+  --its-dourado: #F9D56C;
+  --its-dourado-2: #CCA43B;
+  --its-dourado-texto: #8A6A12; /* dourado escuro para texto sobre branco (contraste) */
+
   --sidebar-w: 250px;
-  --sidebar-bg: #1e293b;
-  --sidebar-bg-2: #0f172a;
-  --sidebar-txt: #cbd5e1;
-  --brand: #f97316;
-  --page-bg: #f1f5f9;
+  --sidebar-bg: var(--its-azul);
+  --sidebar-bg-2: var(--its-azul-2);
+  --sidebar-txt: #C9CED8;
+  --brand: var(--its-dourado);
+  --page-bg: #F3F4F6;
+
+  /* Bootstrap com as cores da empresa */
+  --bs-primary: #181D26;
+  --bs-primary-rgb: 24, 29, 38;
+  --bs-link-color: #181D26;
+  --bs-link-color-rgb: 24, 29, 38;
+  --bs-link-hover-color: #8A6A12;
+  --bs-link-hover-color-rgb: 138, 106, 18;
+  --bs-body-font-family: 'Open Sans', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-focus-ring-color: rgba(204, 164, 59, .35);
 }
-body { background: var(--page-bg); font-size: .925rem; }
+body { background: var(--page-bg); font-size: .925rem; font-family: var(--bs-body-font-family); color: #1F2430; }
+
+/* Botões e campos nas cores da empresa */
+.btn-primary {
+  --bs-btn-bg: #181D26; --bs-btn-border-color: #181D26; --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #262D3A; --bs-btn-hover-border-color: #262D3A; --bs-btn-hover-color: var(--its-dourado);
+  --bs-btn-active-bg: #0F1620; --bs-btn-active-border-color: #0F1620; --bs-btn-active-color: var(--its-dourado);
+  --bs-btn-disabled-bg: #4A5160; --bs-btn-disabled-border-color: #4A5160;
+  --bs-btn-focus-shadow-rgb: 204, 164, 59;
+}
+.btn-outline-primary {
+  --bs-btn-color: #181D26; --bs-btn-border-color: #181D26;
+  --bs-btn-hover-bg: #181D26; --bs-btn-hover-border-color: #181D26; --bs-btn-hover-color: var(--its-dourado);
+  --bs-btn-active-bg: #0F1620; --bs-btn-active-border-color: #0F1620; --bs-btn-active-color: var(--its-dourado);
+  --bs-btn-focus-shadow-rgb: 204, 164, 59;
+}
+.btn-dourado {
+  --bs-btn-bg: var(--its-dourado); --bs-btn-border-color: var(--its-dourado); --bs-btn-color: #181D26;
+  --bs-btn-hover-bg: var(--its-dourado-2); --bs-btn-hover-border-color: var(--its-dourado-2); --bs-btn-hover-color: #181D26;
+  --bs-btn-active-bg: var(--its-dourado-2); --bs-btn-active-border-color: var(--its-dourado-2); --bs-btn-active-color: #181D26;
+  --bs-btn-focus-shadow-rgb: 204, 164, 59;
+  font-weight: 600;
+}
+.form-control:focus, .form-select:focus { border-color: var(--its-dourado-2); box-shadow: 0 0 0 .25rem rgba(204,164,59,.25); }
+.form-check-input:checked { background-color: #181D26; border-color: #181D26; }
+.page-link { color: #181D26; }
+.active > .page-link, .page-link.active { background-color: #181D26; border-color: #181D26; color: var(--its-dourado); }
+.text-primary { color: #181D26 !important; }
+.bg-primary { background-color: #181D26 !important; }
+.nav-pills .nav-link.active { background-color: #181D26; color: var(--its-dourado); }
 .app-wrapper { display: flex; min-height: 100vh; }
 .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .app-content { padding: 1.5rem; flex: 1; }
@@ -20,11 +68,11 @@ body { background: var(--page-bg); font-size: .925rem; }
   position: sticky; top: 0; z-index: 1020;
   display: flex; align-items: center;
   background: #fff; padding: .6rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 3px solid var(--its-dourado);
 }
 .avatar {
   width: 32px; height: 32px; border-radius: 50%;
-  background: var(--brand); color: #fff; font-weight: 700;
+  background: var(--its-azul); color: var(--its-dourado); font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
 }
 
@@ -38,27 +86,43 @@ body { background: var(--page-bg); font-size: .925rem; }
   .app-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; }
 }
 @media (max-width: 991.98px) {
-  .app-sidebar.offcanvas-lg { --bs-offcanvas-width: var(--sidebar-w); background: var(--sidebar-bg); }
+  /* No celular o menu é um painel (offcanvas): o cabeçalho fica fixo e a lista rola. */
+  .app-sidebar.offcanvas-lg {
+    --bs-offcanvas-width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    display: flex; flex-direction: column;
+    height: 100%; max-height: 100vh; max-height: 100dvh;
+  }
+  .app-sidebar .sidebar-brand { flex-shrink: 0; }
+  .app-sidebar .sidebar-nav {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; touch-action: pan-y;
+  }
 }
 .sidebar-brand {
-  display: flex; align-items: center; gap: .6rem;
-  padding: 1.1rem 1.25rem; color: #fff; font-weight: 700; font-size: 1rem;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex; align-items: center;
+  padding: 1.1rem 1.25rem; color: #fff; text-decoration: none;
+  border-bottom: 1px solid rgba(249,213,108,.25);
 }
-.sidebar-brand .bi { color: var(--brand); font-size: 1.4rem; }
+.sidebar-brand:hover { color: #fff; }
+.sidebar-brand-logo { height: 26px; width: auto; flex-shrink: 0; margin-right: .75rem; }
+.sidebar-brand-texto { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.sidebar-brand-texto strong { font-size: .9rem; font-weight: 700; }
+.sidebar-brand-texto small { font-size: .66rem; color: var(--its-dourado); letter-spacing: .02em; }
 .sidebar-nav { padding: .5rem .6rem 1.5rem; width: 100%; }
 .sidebar-title {
   text-transform: uppercase; font-size: .68rem; letter-spacing: .08em;
   color: #64748b; padding: 1rem .75rem .35rem;
 }
 .sidebar-link {
-  display: flex; align-items: center; gap: .7rem;
+  display: flex; align-items: center;
   color: var(--sidebar-txt); text-decoration: none;
   padding: .55rem .75rem; border-radius: .5rem; margin-bottom: 2px;
 }
-.sidebar-link .bi { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+.sidebar-link .bi { font-size: 1.05rem; width: 1.2rem; text-align: center; margin-right: .7rem; flex-shrink: 0; } /* margem em vez de gap: funciona em WebView antigo */
 .sidebar-link:hover { background: rgba(255,255,255,.06); color: #fff; }
-.sidebar-link.active { background: var(--brand); color: #fff; }
+.sidebar-link.active { background: var(--its-dourado); color: var(--its-azul); font-weight: 600; }
 
 /* Cartões e indicadores */
 .card { border: 0; box-shadow: 0 1px 3px rgba(15,23,42,.08); border-radius: .75rem; }
@@ -70,17 +134,17 @@ body { background: var(--page-bg); font-size: .925rem; }
 }
 .kpi-valor { font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
 .kpi-rotulo { color: #64748b; font-size: .8rem; }
-.bg-soft-primary { background: #dbeafe; color: #1d4ed8; }
+.bg-soft-primary { background: #E4E7EE; color: #181D26; }
 .bg-soft-success { background: #dcfce7; color: #15803d; }
 .bg-soft-warning { background: #fef3c7; color: #b45309; }
 .bg-soft-danger  { background: #fee2e2; color: #b91c1c; }
 .bg-soft-info    { background: #e0f2fe; color: #0369a1; }
-.bg-soft-orange  { background: #ffedd5; color: #c2410c; }
+.bg-soft-orange  { background: #FBF1D3; color: #8A6A12; }
 
 /* Fluxo de etapas da produção */
 .etapa-fluxo { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; }
 .etapa-box { flex: 1 1 150px; background: #fff; border-radius: .75rem; padding: 1rem; text-align: center; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
-.etapa-box .num { font-size: 1.6rem; font-weight: 700; color: var(--brand); }
+.etapa-box .num { font-size: 1.6rem; font-weight: 700; color: var(--its-dourado-texto); }
 .etapa-seta { display: flex; align-items: center; color: #94a3b8; font-size: 1.4rem; }
 @media (max-width: 767.98px) { .etapa-seta { display: none; } }
 
@@ -91,11 +155,13 @@ body { background: var(--page-bg); font-size: .925rem; }
 .chart-box { position: relative; height: 280px; }
 
 /* Tela de login */
-.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #f97316 160%); padding: 1rem; }
-.login-card { width: 100%; max-width: 400px; }
-.login-logo { width: 64px; height: 64px; border-radius: 1rem; background: var(--brand); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; }
+.login-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 0%, #262D3A 0%, var(--its-azul) 45%, var(--its-azul-2) 100%); padding: 1.5rem 1rem; }
+.login-marca { text-align: center; margin-bottom: 1.5rem; color: #E6E9F0; }
+.login-marca img { height: 56px; width: auto; }
+.login-marca .slogan { font-size: .85rem; margin-top: .75rem; letter-spacing: .02em; }
+.login-marca .linha { width: 160px; height: 2px; background: var(--its-dourado-2); margin: .6rem auto 0; }
+.login-card { width: 100%; max-width: 400px; border-top: 4px solid var(--its-dourado); }
 
 /* Impressão / PDF */
 @media print {

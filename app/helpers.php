@@ -56,6 +56,18 @@ function url(string $caminho = '', array $query = []): string
     return $u;
 }
 
+/**
+ * URL de arquivo estático (css/js/imagem) com a data de modificação no final
+ * (?v=...). Assim o navegador/app pode guardar o arquivo em cache por muito
+ * tempo e mesmo assim pega a versão nova logo que o arquivo muda.
+ */
+function asset(string $caminho): string
+{
+    $arquivo = APP_ROOT . '/' . ltrim($caminho, '/');
+    $v = is_file($arquivo) ? (string) filemtime($arquivo) : '1';
+    return url($caminho, ['v' => $v]);
+}
+
 /** Redireciona e encerra. */
 function redirect(string $destino, bool $absoluto = false): void
 {

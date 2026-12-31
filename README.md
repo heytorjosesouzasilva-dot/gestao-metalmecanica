@@ -214,6 +214,7 @@ O app (pasta `android/`) mostra o sistema em tela cheia no celular. **O sistema 
 - Faz upload de certificados (metrologia) pela câmera/arquivos do celular.
 - Baixa o Excel dos relatórios e os certificados para a pasta **Downloads**.
 - O botão **PDF / Imprimir** abre a impressão do Android, onde também dá para **Salvar como PDF**.
+- **Puxe a página para baixo** para atualizar. Rolar o menu lateral não dispara a atualização.
 - Botão Voltar: volta uma página. Na primeira página, mostra o menu **Recarregar / Alterar endereço do servidor / Sair**.
 - Avisa se o "Android System WebView" do celular estiver desatualizado.
 - Requer Android 7.0 ou mais novo.
@@ -222,3 +223,22 @@ O app (pasta `android/`) mostra o sistema em tela cheia no celular. **O sistema 
 Abra a pasta `android/` no Android Studio e use *Build → Build APK(s)*. Pela linha de comando, com o Android SDK instalado: `./gradlew assembleRelease`. O workflow `.github/workflows/android.yml` também gera o APK no GitHub Actions, se o Actions estiver habilitado na conta.
 
 A chave `android/app/debug.keystore` é a chave padrão de depuração do Android, com senha pública "android". Ela existe só para que cada APK novo instale por cima do anterior. Não dá acesso a nada do sistema.
+
+## 11. Identidade visual (ITS) e velocidade
+
+**Cores e logo** seguem o site da ITS Inovações Tecnológicas Sustentáveis:
+- Cores: azul-escuro `#181D26` e dourado `#F9D56C` / `#CCA43B`.
+- Fonte: Open Sans, local em `assets/vendor/fonts/`, funciona sem internet.
+- Logo vetorial em `assets/img/`: `logo-its.svg` (branco), `logo-its-escuro.svg` e `icone-its.svg`.
+- As cores ficam em variáveis no topo de `assets/css/app.css`.
+
+**Velocidade:**
+- CSS, JS, fontes e imagens ficam em cache no navegador/app (`.htaccess`). Cada arquivo leva `?v=<data>` no endereço, então uma alteração chega na hora, sem precisar limpar o cache.
+- HTML/CSS/JS vão compactados (gzip), se o `mod_deflate` estiver ativo.
+- **Recomendado no XAMPP (deixa o PHP bem mais rápido):** abra `C:\xampp\php\php.ini` e confira se existem estas linhas, sem `;` na frente:
+  ```
+  zend_extension=opcache
+  opcache.enable=1
+  ```
+  Depois reinicie o Apache.
+- Opcional: em `C:\xampp\apache\conf\httpd.conf`, tire o `#` da frente de `LoadModule deflate_module`, `LoadModule expires_module` e `LoadModule headers_module`. Depois reinicie o Apache.

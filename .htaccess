@@ -2,3 +2,29 @@ Options -Indexes
 <FilesMatch "\.(sql|md|log|ini)$">
   Require all denied
 </FilesMatch>
+
+# ---- Velocidade ----------------------------------------------------------
+# Compacta HTML/CSS/JS antes de enviar (menos dados pelo Wi-Fi).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Arquivos estáticos ficam em cache no navegador/app por 1 ano.
+# As páginas usam ?v=<data do arquivo>, então uma alteração é baixada na hora.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2?|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

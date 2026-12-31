@@ -12,13 +12,13 @@ $usuarioLayout = usuario_atual();
 <?php else: ?>
 </main>
 <?php endif; ?>
-<script src="<?= e(url('assets/vendor/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
+<script src="<?= e(asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js')) ?>"></script>
 <?php if (!empty($usarGraficos)): ?>
-<script src="<?= e(url('assets/vendor/chartjs/chart.umd.min.js')) ?>"></script>
+<script src="<?= e(asset('assets/vendor/chartjs/chart.umd.min.js')) ?>"></script>
 <?php endif; ?>
-<script src="<?= e(url('assets/js/app.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/app.js')) ?>"></script>
 <?php if (!empty($scriptPagina)): ?>
-<script src="<?= e(url($scriptPagina)) ?>"></script>
+<script src="<?= e(asset($scriptPagina)) ?>"></script>
 <?php endif; ?>
 </body>
 </html>

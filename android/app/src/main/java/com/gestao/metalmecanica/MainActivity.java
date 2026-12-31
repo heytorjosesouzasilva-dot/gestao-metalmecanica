@@ -26,6 +26,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
 /** Mostra o sistema web (PHP) em tela cheia dentro do app. */
 public class MainActivity extends Activity {
 
@@ -33,6 +35,9 @@ public class MainActivity extends Activity {
     private static final int REQ_ARQUIVO = 10;
 
     private WebView web;
+    private SwipeRefreshLayout atualizar;
+    /** true quando o toque começou numa área da página que rola (menu lateral, janela aberta...). */
+    private volatile boolean bloquearPuxar = false;
     private ProgressBar progresso;
     private View erro;
     private TextView erroTexto;
@@ -54,6 +59,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         web = findViewById(R.id.web);
         progresso = findViewById(R.id.progresso);
+        atualizar = findViewById(R.id.atualizar);
         erro = findViewById(R.id.erro);
         erroTexto = findViewById(R.id.erroTexto);
 
@@ -77,6 +83,10 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMediaPlaybackRequiresUserGesture(true);
+        // Velocidade: usa o cache (CSS/JS/fontes ficam guardados no celular) e
+        // desenha a página antes de aparecer na tela.
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setOffscreenPreRaster(true);
 
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);
@@ -84,6 +94,15 @@ public class MainActivity extends Activity {
 
         // Usado pelo botão "PDF / Imprimir" dos relatórios.
         web.addJavascriptInterface(new Ponte(), "AndroidApp");
+
+        // Puxar para atualizar (só quando a página está no topo e o toque não é numa área que rola).
+        atualizar.setColorSchemeResources(R.color.primaria);
+        atualizar.setProgressBackgroundColorSchemeResource(R.color.dourado);
+        atualizar.setOnChildScrollUpCallback((pai, filho) -> bloquearPuxar || web.getScrollY() > 0);
+        atualizar.setOnRefreshListener(() -> {
+            erro.setVisibility(View.GONE);
+            web.reload();
+        });
 
         web.setWebViewClient(new Cliente());
         web.setWebChromeClient(new Chrome());
@@ -183,6 +202,17 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /**
+     * Avisa o app quando o dedo toca numa parte da página que rola (ex.: lista do
+     * menu lateral) ou quando o menu/janela está aberto, para o "puxar para
+     * atualizar" não atrapalhar a rolagem.
+     */
+    private static final String JS_TOQUE = "(function(){if(window.__itsToque)return;window.__itsToque=1;"
+            + "function rola(el){for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){"
+            + "var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight)return true;}return false;}"
+            + "document.addEventListener('touchstart',function(e){var aberto=!!document.querySelector('.offcanvas.show,.offcanvas.showing,.modal.show');"
+            + "AndroidApp.bloquearAtualizar(aberto||rola(e.target));},{passive:true,capture:true});})();";
+
     private void abrirConfig() {
         startActivity(new Intent(this, ConfigActivity.class));
     }
@@ -208,6 +238,11 @@ public class MainActivity extends Activity {
     /** Objeto acessível pelo JavaScript das páginas do sistema. */
     private class Ponte {
         @JavascriptInterface
+        public void bloquearAtualizar(boolean bloquear) {
+            bloquearPuxar = bloquear;
+        }
+
+        @JavascriptInterface
         public void imprimir() {
             runOnUiThread(MainActivity.this::imprimirPagina);
         }
@@ -227,18 +262,23 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
+            bloquearPuxar = false;
+            progresso.setProgress(0);
             progresso.setVisibility(View.VISIBLE);
         }
 
         @Override
         public void onPageFinished(WebView view, String url) {
             progresso.setVisibility(View.GONE);
+            atualizar.setRefreshing(false);
+            if (Prefs.mesmoServidor(base, url)) view.evaluateJavascript(JS_TOQUE, null);
             CookieManager.getInstance().flush();
         }
 
         @Override
         public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
             if (!req.isForMainFrame()) return;
+            atualizar.setRefreshing(false);
             progresso.setVisibility(View.GONE);
             erroTexto.setText("Endereço: " + base + "\n\n" + err.getDescription()
                     + "\n\nVerifique: PC ligado, XAMPP com Apache e MySQL iniciados, "

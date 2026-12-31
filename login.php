@@ -37,10 +37,14 @@ $pageTitle = 'Entrar';
 require __DIR__ . '/layout/header.php';
 ?>
 <div class="login-page">
+  <div class="login-marca">
+    <img src="<?= e(asset('assets/img/logo-its.svg')) ?>" alt="ITS">
+    <div class="slogan">Inovações Tecnológicas Sustentáveis</div>
+    <div class="linha"></div>
+  </div>
   <div class="card login-card shadow-lg">
     <div class="card-body p-4 p-md-5">
       <div class="text-center mb-4">
-        <div class="login-logo mb-3"><i class="bi bi-gear-fill"></i></div>
         <h1 class="h4 mb-1"><?= e($GLOBALS['CONFIG']['app']['nome']) ?></h1>
         <p class="text-muted small mb-0">Acesse com seu usuário e senha</p>
       </div>
@@ -63,7 +67,7 @@ require __DIR__ . '/layout/header.php';
             <input type="password" class="form-control" id="senha" name="senha" required>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Entrar</button>
+        <button type="submit" class="btn btn-dourado w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Entrar</button>
       </form>
     </div>
   </div>

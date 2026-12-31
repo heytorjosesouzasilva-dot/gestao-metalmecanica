@@ -5,6 +5,8 @@
         <item name="android:colorPrimaryDark">@color/primaria</item>
         <item name="android:colorAccent">@color/destaque</item>
         <item name="android:statusBarColor">@color/primaria</item>
-        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/primaria</item>
+        <!-- Fundo escuro enquanto o sistema carrega: abre "na cor" da empresa, sem tela branca. -->
+        <item name="android:windowBackground">@color/primaria</item>
     </style>
 </resources>
