@@ -5,7 +5,7 @@ $usuarioLayout = usuario_atual();
 <?php if ($usuarioLayout): ?>
     </main>
     <footer class="app-footer d-print-none">
-      <?= e($GLOBALS['CONFIG']['app']['nome'] ?? 'Gestão Metalmecânica') ?> &middot; <?= date('Y') ?>
+      <?= e(MARCA_COMPLETA) ?> &middot; <?= date('Y') ?>
     </footer>
   </div>
 </div>

@@ -22,7 +22,7 @@ return [
         'charset' => 'utf8mb4',
     ],
     'app' => [
-        'nome'            => 'Gestão Metalmecânica',
+        'nome'            => 'ITS',
         // Deixe vazio ('') para detectar automaticamente a pasta do sistema.
         // Exemplo manual: '/gestao_metalmecanica'
         'base_url'        => '',

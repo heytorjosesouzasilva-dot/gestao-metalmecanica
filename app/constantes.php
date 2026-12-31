@@ -17,3 +17,7 @@ function opcoes_enum(array $lista): array
     }
     return $r;
 }
+
+/** Marca exibida no sistema (logo, título da aba, rodapé e relatórios impressos). */
+const MARCA = 'ITS';
+const MARCA_COMPLETA = 'ITS Inovações Tecnológicas Sustentáveis';

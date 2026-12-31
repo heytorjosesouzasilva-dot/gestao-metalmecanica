@@ -6,7 +6,7 @@
  *   $usarGraficos - true para carregar o Chart.js
  */
 $usuarioLayout = usuario_atual();
-$appNome = $GLOBALS['CONFIG']['app']['nome'] ?? 'Gestão Metalmecânica';
+$appNome = MARCA;
 $pageTitle = $pageTitle ?? $appNome;
 ?><!DOCTYPE html>
 <html lang="pt-BR">

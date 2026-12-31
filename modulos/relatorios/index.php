@@ -79,7 +79,7 @@ require APP_ROOT . '/layout/header.php';
     <div class="card-body">
       <div class="d-flex mb-3">
         <div class="me-auto"><h2 class="h5 mb-0"><?= e($titulo) ?></h2><div class="text-muted small"><?= e($subtitulo) ?></div></div>
-        <div class="text-muted small text-end d-none d-print-block"><?= e($GLOBALS['CONFIG']['app']['nome']) ?><br>Emitido por <?= e(usuario_atual()['nome']) ?> em <?= date('d/m/Y H:i') ?></div>
+        <div class="text-muted small text-end d-none d-print-block"><?= e(MARCA_COMPLETA) ?><br>Emitido por <?= e(usuario_atual()['nome']) ?> em <?= date('d/m/Y H:i') ?></div>
       </div>
       <div class="table-responsive">
         <table class="table table-sm table-striped table-bordered">

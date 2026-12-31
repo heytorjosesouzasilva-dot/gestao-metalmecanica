@@ -106,7 +106,7 @@ body { background: var(--page-bg); font-size: .925rem; font-family: var(--bs-bod
   border-bottom: 1px solid rgba(249,213,108,.25);
 }
 .sidebar-brand:hover { color: #fff; }
-.sidebar-brand-logo { height: 26px; width: auto; flex-shrink: 0; margin-right: .75rem; }
+.sidebar-brand-logo { height: 34px; width: auto; flex-shrink: 0; margin-right: .75rem; }
 .sidebar-brand-texto { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .sidebar-brand-texto strong { font-size: .9rem; font-weight: 700; }
 .sidebar-brand-texto small { font-size: .66rem; color: var(--its-dourado); letter-spacing: .02em; }

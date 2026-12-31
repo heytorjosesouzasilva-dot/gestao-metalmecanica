@@ -45,8 +45,7 @@ require __DIR__ . '/layout/header.php';
   <div class="card login-card shadow-lg">
     <div class="card-body p-4 p-md-5">
       <div class="text-center mb-4">
-        <h1 class="h4 mb-1"><?= e($GLOBALS['CONFIG']['app']['nome']) ?></h1>
-        <p class="text-muted small mb-0">Acesse com seu usuário e senha</p>
+        <h1 class="h6 mb-0 fw-normal text-muted">Acesse com seu usuário e senha</h1>
       </div>
       <?php if ($erro): ?>
         <div class="alert alert-danger py-2"><?= e($erro) ?></div>
